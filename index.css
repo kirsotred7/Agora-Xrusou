@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-paper text-ink antialiased;
+    font-family: "Commissioner", system-ui, sans-serif;
+    font-feature-settings: "tnum" 0;
+  }
+  body {
+    @apply text-[17px] leading-relaxed;
+  }
+  h1, h2, h3 {
+    @apply font-display text-ink;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+  :focus-visible {
+    outline: 3px solid #A87B22;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: #E2C77F;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition-colors;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-white hover:bg-[#8F6819];
+  }
+  .btn-line {
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-white;
+  }
+  .btn-light {
+    @apply btn bg-brass text-forest hover:bg-[#EDD89C];
+  }
+  .link {
+    @apply font-medium text-gold underline decoration-gold/40 underline-offset-4 hover:decoration-gold;
+  }
+  .field {
+    @apply w-full rounded-lg border border-rule bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-mute/60 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30;
+  }
+  .prose-shop p {
+    @apply mb-4 max-w-[62ch];
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://agoraxrysouchalandri.gr/sitemap.xml
