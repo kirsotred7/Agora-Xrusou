@@ -26,8 +26,10 @@ export default function Home() {
       {/* HERO: η τιμή της ημέρας είναι το πρώτο πράγμα που βλέπει ο επισκέπτης */}
       <section className="container grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-20">
         <div>
-          <h1 className="text-[44px] leading-[1.04] sm:text-[62px] lg:text-[70px]">
-            Αγορά χρυσού στο Χαλάνδρι, με την τιμή της ημέρας μπροστά σας.
+          <h1 className="text-[30px] leading-[1.1] sm:text-[42px] lg:text-[47px]">
+            Αγορά Χρυσού στο κέντρο του Χαλανδρίου.
+            <br />
+            Είμαστε κοντά σας από το 2012.
           </h1>
           <p className="mt-6 max-w-[52ch] text-[19px] leading-relaxed text-mute">
             Ζυγίζουμε και ελέγχουμε τα κομμάτια σας μπροστά σας, σας εξηγούμε πώς βγαίνει η προσφορά και πληρώνεστε επί τόπου.

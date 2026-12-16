@@ -108,7 +108,11 @@ export default function Estimate() {
           ) : (
             <div className="mt-6 rounded-2xl bg-paper p-5" aria-live="polite">
               <p className="font-semibold">Το μήνυμα είναι έτοιμο. Πώς θέλετε να το στείλετε;</p>
-              <p className="mt-1 text-[15px] text-mute">Με WhatsApp μπορείτε να επισυνάψετε και φωτογραφίες.</p>
+              <p className="mt-1 text-[15px] text-mute">
+                {BUSINESS.whatsapp
+                  ? "Με WhatsApp μπορείτε να επισυνάψετε και φωτογραφίες."
+                  : "Επισυνάψτε στο email και τις φωτογραφίες από το κόσμημα και τη σφραγίδα του."}
+              </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {BUSINESS.whatsapp && (
                   <a className="btn-gold" href={whatsappLink(message)} target="_blank" rel="noreferrer">
@@ -116,7 +120,7 @@ export default function Estimate() {
                   </a>
                 )}
                 <a
-                  className="btn-line"
+                  className={BUSINESS.whatsapp ? "btn-line" : "btn-gold"}
                   href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent("Online εκτίμηση")}&body=${encodeURIComponent(message)}`}
                 >
                   <Mail size={18} /> Αποστολή με email

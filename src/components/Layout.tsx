@@ -13,23 +13,34 @@ function PriceBar() {
     ["Πλατίνα", perGram.XPT],
     ["Παλλάδιο", perGram.XPD],
   ];
+  // Μία "λωρίδα" με όλες τις τιμές. Την επαναλαμβάνουμε δύο φορές
+  // ώστε η κίνηση από δεξιά προς αριστερά να μη σταματά ποτέ.
+  const strip = (hidden: boolean) => (
+    <div className="flex shrink-0 items-center gap-x-8 pr-8" aria-hidden={hidden || undefined}>
+      <span className="flex items-center gap-2 text-brass">
+        <span className={`h-1.5 w-1.5 rounded-full ${status === "ok" ? "bg-emerald-400" : "bg-white/40"}`} />
+        Διεθνής τιμή ανά γραμμάριο
+      </span>
+      {status === "error" ? (
+        <span>Οι τιμές δεν φόρτωσαν. Καλέστε μας για την τιμή της ημέρας.</span>
+      ) : (
+        rows.map(([label, v]) => (
+          <span key={label} className="num">
+            {label} <strong className="font-semibold text-white">{status === "loading" ? "…" : fmtEur(v)}</strong>
+          </span>
+        ))
+      )}
+      {updatedAt && <span className="text-white/55">Ενημέρωση {fmtTime(updatedAt)}</span>}
+    </div>
+  );
+
   return (
-    <div className="bg-forest text-[13px] text-white/85">
-      <div className="container flex items-center gap-x-6 overflow-x-auto whitespace-nowrap py-2">
-        <span className="flex items-center gap-2 text-brass">
-          <span className={`h-1.5 w-1.5 rounded-full ${status === "ok" ? "bg-emerald-400" : "bg-white/40"}`} />
-          Διεθνής τιμή ανά γραμμάριο
-        </span>
-        {status === "error" ? (
-          <span>Οι τιμές δεν φόρτωσαν. Καλέστε μας για την τιμή της ημέρας.</span>
-        ) : (
-          rows.map(([label, v]) => (
-            <span key={label} className="num">
-              {label} <strong className="font-semibold text-white">{status === "loading" ? "…" : fmtEur(v)}</strong>
-            </span>
-          ))
-        )}
-        {updatedAt && <span className="ml-auto text-white/55">Ενημέρωση {fmtTime(updatedAt)}</span>}
+    <div className="ticker overflow-hidden whitespace-nowrap bg-forest py-2 text-[13px] text-white/85">
+      <div className="ticker-track flex w-max">
+        {/* 6 αντίγραφα: η μισή λωρίδα (3) γεμίζει και τις πολύ φαρδιές οθόνες */}
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <div key={i} className="contents">{strip(i > 0)}</div>
+        ))}
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { CalendarDays, IdCard, MapPin, MessageCircle, Phone, Plus, Star } from "lucide-react";
 import { BUSINESS, HOURS, PAYOUT, tel, viberLink, whatsappLink } from "@/config";
 import { FAQ } from "@/data/faq";
-import { DAY_NAMES, athensNow, formatSlots, openStatus } from "@/lib/hours";
+import { DAY_NAMES, athensNow, formatSlots, openStatus, slotsFor, upcomingSpecial } from "@/lib/hours";
 import {
   GOLD_KARATS,
   SILVER_GRADES,
@@ -273,23 +273,40 @@ export function Reviews() {
 
 /* ───────────── Ωράριο & χάρτης ───────────── */
 export function HoursTable() {
-  const today = athensNow().day;
+  const { day: today, date } = athensNow();
   const order = [1, 2, 3, 4, 5, 6, 0];
+  const special = upcomingSpecial();
   return (
-    <table className="w-full text-[16px]">
-      <caption className="sr-only">Ωράριο καταστήματος</caption>
-      <tbody>
-        {order.map((d) => (
-          <tr key={d} className={`border-b border-rule last:border-0 ${d === today ? "font-semibold text-ink" : "text-mute"}`}>
-            <th scope="row" className="py-2 pr-4 text-left font-[inherit]">
-              {DAY_NAMES[d]}
-              {d === today && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[12px] text-gold">σήμερα</span>}
-            </th>
-            <td className="num py-2 text-right">{formatSlots(HOURS[d])}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <>
+      <table className="w-full text-[16px]">
+        <caption className="sr-only">Ωράριο καταστήματος</caption>
+        <tbody>
+          {order.map((d) => (
+            <tr key={d} className={`border-b border-rule last:border-0 ${d === today ? "font-semibold text-ink" : "text-mute"}`}>
+              <th scope="row" className="py-2 pr-4 text-left font-[inherit]">
+                {DAY_NAMES[d]}
+                {d === today && <span className="ml-2 rounded-full bg-gold/15 px-2 py-0.5 text-[12px] text-gold">σήμερα</span>}
+              </th>
+              {/* σήμερα δείχνουμε το πραγματικό ωράριο της μέρας (μαζί με τυχόν έκτακτο) */}
+              <td className="num py-2 text-right">{formatSlots(d === today ? slotsFor(date, d) : HOURS[d])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {special.length > 0 && (
+        <div className="mt-4 rounded-2xl border border-gold/40 bg-[#FBF6EA] px-4 py-3">
+          <p className="text-[15px] font-semibold">Ωράριο γιορτών</p>
+          <ul className="mt-1 text-[15px]">
+            {special.map((s) => (
+              <li key={s.label} className="num flex justify-between gap-4">
+                <span>{s.label}</span>
+                <span>{formatSlots(s.slots)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
   );
 }
 
