@@ -1,12 +1,12 @@
 // Διαβάζει το πιο πρόσφατο δελτίο χρυσής λίρας της Τράπεζας της Ελλάδος
 // και γράφει την τιμή ΑΓΟΡΑΣ στο src/data/lira.json.
-// Τρέχει αυτόματα από το .github/workflows/lira.yml. Χειροκίνητα: node scripts/update-lira.mjs
+// Εκτέλεση: node scripts/update-lira.mjs (από υπολογιστή με κανονική σύνδεση·
+// από το GitHub Actions η Τράπεζα απαντά 403).
 // Αν κάτι δεν διαβάζεται σωστά σταματά με σφάλμα και μένει η προηγούμενη τιμή.
 import { readFileSync, writeFileSync } from "node:fs";
 
-// Στο GitHub η αιτία μιας αποτυχίας φαίνεται πάνω πάνω στη σελίδα της εκτέλεσης.
 process.on("uncaughtException", (e) => {
-  console.log(`::error::${e.message}`);
+  console.error(`ΣΦΑΛΜΑ: ${e.message}`);
   process.exit(1);
 });
 
