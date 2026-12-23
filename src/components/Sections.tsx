@@ -108,7 +108,7 @@ export function TodayPanel() {
           </>
         )}
         <Link to="/times#ypologismos" className="mt-5 inline-block font-medium text-brass underline decoration-brass/40 underline-offset-4 hover:decoration-brass">
-          Υπολογίστε το δικό σας κομμάτι
+          Υπολογίστε μόνοι σας
         </Link>
       </div>
     </section>
@@ -123,7 +123,7 @@ export function SilverPanel() {
   return (
     <section
       aria-labelledby="silver-title"
-      className="relative overflow-hidden rounded-[28px] bg-forest p-6 text-white sm:p-8"
+      className="relative overflow-hidden rounded-[28px] bg-navy p-6 text-white sm:p-8"
     >
       <Guilloche />
       <div className="relative lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
@@ -150,7 +150,7 @@ export function SilverPanel() {
               <ul className="mt-2 divide-y divide-white/10">
                 {SILVER_GRADES.map((g) => (
                   <li key={g.k} className="flex items-center gap-4 py-2.5">
-                    <Hallmark value={g.fineness} tone="dark" size="sm" />
+                    <Hallmark value={g.fineness} tone="navy" size="sm" />
                     <span className="font-semibold">{g.label}</span>
                     <span className="num ml-auto whitespace-nowrap text-[18px] font-semibold text-brass">
                       {silver ? fmtEur(payoutSilver(silver, g.fineness)) : "…"}
@@ -161,7 +161,7 @@ export function SilverPanel() {
             </>
           )}
           <Link to="/times#ypologismos" className="mt-5 inline-block font-medium text-brass underline decoration-brass/40 underline-offset-4 hover:decoration-brass">
-            Υπολογίστε το δικό σας κομμάτι
+            Υπολογίστε μόνοι σας
           </Link>
         </div>
       </div>
