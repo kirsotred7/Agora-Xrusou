@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { PAYOUT } from "@/config";
+import lira from "@/data/lira.json";
 
 // Διεθνείς τιμές από το δωρεάν gold-api.com (σε ευρώ ανά ουγγιά).
 const TROY_OUNCE_G = 31.1034768;
@@ -76,12 +77,10 @@ export const payoutGold = (spotPerG: number, fineness: number, grams = 1) =>
   spotPerG * (fineness / 1000) * grams * PAYOUT.gold;
 export const payoutSilver = (spotPerG: number, fineness: number, grams = 1) =>
   spotPerG * (fineness / 1000) * grams * PAYOUT.silver;
-export const payoutSovereign = (spotPerG: number, count = 1) =>
-  spotPerG * SOVEREIGN_FINE_G * count * PAYOUT.sovereign;
+/** Λίρα: τιμή αγοράς της Τράπεζας της Ελλάδος μείον 25 € (config). Δεν ακολουθεί το spot. */
+export const payoutSovereign = (count = 1) => (lira.bogBuy - PAYOUT.sovereignBelowBog) * count;
 
 const eur = new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const eur0 = new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 export const fmtEur = (n?: number) => (n == null || !isFinite(n) ? "—" : eur.format(n));
-export const fmtEur0 = (n?: number) => (n == null || !isFinite(n) ? "—" : eur0.format(n));
 export const fmtTime = (d?: Date) =>
   d ? d.toLocaleTimeString("el-GR", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "Europe/Athens" }) : "";
