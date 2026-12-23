@@ -70,13 +70,15 @@ export const SILVER_GRADES = [
   { k: "800", fineness: 800, label: "Παλιά ασημικά, δίσκοι" },
 ] as const;
 
+type SilverFineness = keyof typeof PAYOUT.silver;
+
 // Η αγγλική χρυσή λίρα περιέχει 7,3224 g καθαρού χρυσού.
 export const SOVEREIGN_FINE_G = 7.3224;
 
 export const payoutGold = (spotPerG: number, fineness: number, grams = 1) =>
   spotPerG * (fineness / 1000) * grams * PAYOUT.gold;
-export const payoutSilver = (spotPerG: number, fineness: number, grams = 1) =>
-  spotPerG * (fineness / 1000) * grams * PAYOUT.silver;
+export const payoutSilver = (spotPerG: number, fineness: SilverFineness, grams = 1) =>
+  spotPerG * (fineness / 1000) * grams * PAYOUT.silver[fineness];
 export const payoutSovereign = (spotPerG: number, count = 1) =>
   (spotPerG - PAYOUT.sovereignBelowSpot) * PAYOUT.sovereignTimes * count;
 

@@ -181,7 +181,7 @@ export function Calculator() {
     metal === "gold" && perGram.XAU
       ? payoutGold(perGram.XAU, fineness, qty)
       : metal === "silver" && perGram.XAG
-        ? payoutSilver(perGram.XAG, fineness, qty)
+        ? payoutSilver(perGram.XAG, fineness as keyof typeof PAYOUT.silver, qty)
         : metal === "sovereign" && perGram.XAU
           ? payoutSovereign(perGram.XAU, qty)
           : undefined;
