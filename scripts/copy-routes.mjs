@@ -12,7 +12,6 @@ const slugs = [...itemsSrc.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 
 const routes = [
   "times",
-  "ektimisi",
   "pos-metrame",
   "syxnes-erotiseis",
   "epikoinonia",

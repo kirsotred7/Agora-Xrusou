@@ -19,4 +19,4 @@ npm run build    # production build in dist/
 Live metal prices come from the free https://gold-api.com (no key needed) and refresh every 60 seconds.
 
 ## Pages
-`/`, `/times`, `/agorazoume/:slug`, `/ektimisi`, `/pos-metrame`, `/syxnes-erotiseis`, `/epikoinonia`, `/aporrito`
+`/`, `/times`, `/agorazoume/:slug`, `/pos-metrame`, `/syxnes-erotiseis`, `/epikoinonia`, `/aporrito`

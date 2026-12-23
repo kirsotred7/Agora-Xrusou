@@ -1,11 +1,10 @@
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { PricesProvider } from "@/lib/prices";
 import Layout from "@/components/Layout";
 import Home from "@/pages/Home";
 import PricesPage from "@/pages/PricesPage";
 import ItemPage from "@/pages/ItemPage";
-import Estimate from "@/pages/Estimate";
 import HowWeMeasure from "@/pages/HowWeMeasure";
 import FaqPage from "@/pages/FaqPage";
 import Contact from "@/pages/Contact";
@@ -30,7 +29,8 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/times" element={<PricesPage />} />
           <Route path="/agorazoume/:slug" element={<ItemPage />} />
-          <Route path="/ektimisi" element={<Estimate />} />
+          {/* Η online εκτίμηση καταργήθηκε: παλιοί σύνδεσμοι πάνε στην αρχική */}
+          <Route path="/ektimisi" element={<Navigate to="/" replace />} />
           <Route path="/pos-metrame" element={<HowWeMeasure />} />
           <Route path="/syxnes-erotiseis" element={<FaqPage />} />
           <Route path="/epikoinonia" element={<Contact />} />

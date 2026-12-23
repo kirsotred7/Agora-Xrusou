@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CalendarDays, ChevronDown, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { CalendarDays, ChevronDown, MapPin, Menu, MessageCircle, Phone, X } from "lucide-react";
 import { AREAS, BUSINESS, tel, viberLink, whatsappLink } from "@/config";
 import { ITEMS } from "@/data/items";
 import { fmtEur, fmtTime, usePrices } from "@/lib/prices";
@@ -48,7 +48,6 @@ function PriceBar() {
 
 const NAV = [
   { to: "/times", label: "Τιμές" },
-  { to: "/ektimisi", label: "Online εκτίμηση" },
   { to: "/pos-metrame", label: "Πώς μετράμε" },
   { to: "/syxnes-erotiseis", label: "Ερωτήσεις" },
   { to: "/epikoinonia", label: "Επικοινωνία" },
@@ -211,9 +210,9 @@ function MobileActionBar() {
           <MessageCircle size={20} /> {BUSINESS.viber ? "Viber" : "WhatsApp"}
         </a>
       ) : (
-        <Link to="/ektimisi" className="flex flex-col items-center gap-1 border-x border-rule py-2.5">
-          <MessageCircle size={20} /> Εκτίμηση
-        </Link>
+        <a href={BUSINESS.mapsUrl} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1 border-x border-rule py-2.5">
+          <MapPin size={20} /> Οδηγίες
+        </a>
       )}
       <a href={BUSINESS.bookingUrl} target="_blank" rel="noreferrer" className="flex flex-col items-center gap-1 py-2.5 text-ink">
         <CalendarDays size={20} /> Ραντεβού

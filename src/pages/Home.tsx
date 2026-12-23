@@ -70,17 +70,17 @@ export default function Home() {
 
       <Process />
 
-      {/* ΥΠΟΛΟΓΙΣΤΗΣ + ΕΚΤΙΜΗΣΗ */}
+      {/* ΥΠΟΛΟΓΙΣΤΗΣ + ΡΑΝΤΕΒΟΥ */}
       <section className="container grid gap-10 pb-20 lg:grid-cols-[1.4fr_1fr]">
         <Calculator />
         <div className="flex flex-col justify-center rounded-[28px] border border-dashed border-gold/50 p-6 sm:p-8">
           <h2 className="text-[30px] leading-tight">Δεν ξέρετε τι καράτια είναι;</h2>
           <p className="mt-3 text-mute">
-            Στείλτε μας φωτογραφίες από το κόσμημα και τη σφραγίδα του. Σας απαντάμε με μια πρώτη εκτίμηση, χωρίς να χρειαστεί να έρθετε.
+            Φέρτε το κόσμημα στο κατάστημα. Το ελέγχουμε και το ζυγίζουμε μπροστά σας, δωρεάν και χωρίς δέσμευση.
           </p>
-          <Link to="/ektimisi" className="btn-gold mt-6 self-start">
-            Ζητήστε online εκτίμηση
-          </Link>
+          <a href={BUSINESS.bookingUrl} target="_blank" rel="noreferrer" className="btn-gold mt-6 self-start">
+            Κλείστε ραντεβού
+          </a>
         </div>
       </section>
 

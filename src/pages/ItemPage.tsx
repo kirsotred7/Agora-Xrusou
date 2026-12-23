@@ -54,7 +54,6 @@ export default function ItemPage() {
               </li>
             ))}
           </ul>
-          <Link to="/ektimisi" className="btn-line mt-6 w-full">Ζητήστε online εκτίμηση</Link>
         </aside>
       </section>
 
