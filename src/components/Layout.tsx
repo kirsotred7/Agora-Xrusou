@@ -177,7 +177,7 @@ function Footer() {
           </ul>
         </div>
         <div>
-          <p className="mb-3 font-semibold text-white">Εξυπηρετούμε</p>
+          <p className="mb-3 font-semibold text-white">Εξυπηρετούμε στον χώρο σας</p>
           <p className="leading-7">{AREAS.join(", ")} και όλα τα βόρεια προάστια.</p>
         </div>
       </div>

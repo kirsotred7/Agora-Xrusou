@@ -33,10 +33,12 @@ export default function ItemPage() {
           <p className="mt-3 max-w-[62ch] text-mute">{item.pricing}</p>
           <Link to="/times" className="link mt-3 inline-block">Δείτε τις τιμές της ημέρας</Link>
 
-          <div className="mt-10 flex max-w-[62ch] gap-3 rounded-2xl bg-white p-5">
-            <Lightbulb className="mt-0.5 shrink-0 text-gold" size={22} />
-            <p>{item.tip}</p>
-          </div>
+          {item.tip && (
+            <div className="mt-10 flex max-w-[62ch] gap-3 rounded-2xl bg-white p-5">
+              <Lightbulb className="mt-0.5 shrink-0 text-gold" size={22} />
+              <p>{item.tip}</p>
+            </div>
+          )}
 
           <div className="mt-10">
             <ContactButtons />

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { CalendarDays, IdCard, MapPin, MessageCircle, Phone, Plus, Star } from "lucide-react";
+import { CalendarDays, MapPin, MessageCircle, Phone, Plus, Star } from "lucide-react";
 import { BUSINESS, HOURS, PAYOUT, tel, viberLink, whatsappLink } from "@/config";
 import { FAQ } from "@/data/faq";
 import { DAY_NAMES, athensNow, formatSlots, openStatus, slotsFor, upcomingSpecial } from "@/lib/hours";
@@ -197,7 +197,7 @@ export function Calculator() {
 
   return (
     <div id="ypologismos" className="scroll-mt-28 rounded-[28px] border border-rule bg-white p-6 sm:p-8">
-      <h2 className="text-[30px] leading-tight">Πόσο αξίζει το κομμάτι σας;</h2>
+      <h2 className="text-[30px] leading-tight">Πόσο αξίζει το πολύτιμο αντικείμενό σας;</h2>
       <p className="mt-1 text-mute">Διαλέξτε μέταλλο και καθαρότητα, γράψτε το βάρος.</p>
 
       <fieldset className="mt-6">
@@ -270,9 +270,9 @@ export function Calculator() {
 /* ───────────── Διαδικασία ───────────── */
 export function Process() {
   const steps = [
-    ["Φέρτε τα κομμάτια σας", "Με ή χωρίς ραντεβού. Μαζί και την ταυτότητά σας."],
+    ["Φέρτε τα πολύτιμα αντικείμενά σας", "Με ή χωρίς ραντεβού. Μαζί και την ταυτότητά σας."],
     ["Ζυγίζουμε μπροστά σας", "Σε πιστοποιημένη ζυγαριά. Ελέγχουμε σφραγίδα και καθαρότητα."],
-    ["Σας λέμε την προσφορά", "Σας δείχνουμε πώς βγαίνει το ποσό. Δεν σας δεσμεύει."],
+    ["Σας λέμε την προσφορά", "Σας δείχνουμε πώς βγαίνει το ποσό."],
     ["Πληρώνεστε επί τόπου", "Αν συμφωνήσετε, η πληρωμή γίνεται αμέσως."],
   ];
   return (
@@ -383,7 +383,10 @@ export function Visit() {
         </div>
         <div className="mt-6 max-w-md">
           <HoursTable />
-          <p className="mt-3 text-[14px] text-mute">Εκτός ωραρίου εξυπηρετούμε με ραντεβού, κατόπιν τηλεφωνικής επικοινωνίας.</p>
+          <p className="mt-3 text-[14px] text-mute">
+            Εκτός ωραρίου εξυπηρετούμε με ραντεβού, κατόπιν τηλεφωνικής επικοινωνίας στο{" "}
+            <a href={tel(BUSINESS.mobileIntl)} className="link num whitespace-nowrap">{BUSINESS.mobile}</a>.
+          </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={BUSINESS.mapsUrl} target="_blank" rel="noreferrer" className="btn-line">
@@ -400,11 +403,6 @@ export function Visit() {
             </a>
           )}
         </div>
-        <p className="mt-8 flex max-w-md items-start gap-3 rounded-2xl bg-white p-4 text-[15px] text-mute">
-          <IdCard className="mt-0.5 shrink-0 text-gold" size={20} />
-          Φέρτε μαζί την αστυνομική ταυτότητα ή το διαβατήριό σας. Τα στοιχεία σας καταγράφονται όπως ορίζει ο νόμος και μένουν
-          εμπιστευτικά.
-        </p>
       </div>
       <div className="min-h-[360px] overflow-hidden rounded-[28px] border border-rule bg-white">
         <iframe
