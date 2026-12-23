@@ -52,7 +52,7 @@ export default function Home() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <h2 className="max-w-[18ch] text-[38px] leading-tight sm:text-[46px]">Τι αγοράζουμε</h2>
             <p className="max-w-[44ch] text-mute">
-              Σε οποιαδήποτε κατάσταση: σπασμένα, μονά, παλιά. Αν δεν είστε σίγουροι τι έχετε, φέρτε το να το δούμε δωρεάν.
+              Σε οποιαδήποτε κατάσταση: σπασμένα, μονά, παλιά. Αν δεν είστε σίγουροι τι έχετε, ελάτε να το εκτιμήσουμε δωρεάν.
             </p>
           </div>
           <ul className="mt-10 grid border-t border-rule md:grid-cols-2">
