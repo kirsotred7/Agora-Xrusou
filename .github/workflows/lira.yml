@@ -28,6 +28,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Check the official open data file
+        run: |
+          for u in https://www.bankofgreece.gr/OpenDataSetFilesALL/GOLD/BoG_Bulletin_Gold_el_2026-12.xlsx "https://opendata.bankofgreece.gr/api.aspx/getDatasetDetails?parentDatasetId=52&language=1"; do
+            echo "::notice::$(curl -s -m 20 -o /dev/null -w '%{http_code} %{size_download}' "$u") $u"
+          done
       - run: node scripts/update-lira.mjs
       - name: Save the new price and publish the site
         env:
