@@ -24,3 +24,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: "Στις ειδήσεις συνήθως αναφέρεται η τιμή της ουγγιάς σε δολάρια. Εμείς τη μετατρέπουμε σε ευρώ ανά γραμμάριο, γιατί έτσι ζυγίζουμε.",
   },
 ];
+
+/** Δομημένα δεδομένα FAQ για τη Google. */
+export const faqLd = () => ({
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+});

@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { FAQ } from "@/data/faq";
+import { faqLd } from "@/data/faq";
 import { useSeo } from "@/lib/seo";
 import { FaqList, FinalCta, PageHead } from "@/components/Sections";
 
@@ -10,15 +10,12 @@ export default function FaqPage() {
     "/syxnes-erotiseis",
   );
 
-  // Δομημένα δεδομένα FAQ για τη Google
+  // Στο έτοιμο HTML υπάρχει ήδη (scripts/prerender.mjs)
   useEffect(() => {
+    document.getElementById("faq-ld")?.remove();
     const s = document.createElement("script");
     s.type = "application/ld+json";
-    s.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-    });
+    s.text = JSON.stringify(faqLd());
     document.head.appendChild(s);
     return () => s.remove();
   }, []);

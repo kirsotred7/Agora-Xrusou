@@ -37,6 +37,8 @@ export function ContactButtons({ dark = false }: { dark?: boolean }) {
 
 export function OpenNow({ dark = false }: { dark?: boolean }) {
   const s = useMemo(openStatus, []);
+  // Στο έτοιμο HTML δεν γράφουμε ανοιχτά/κλειστά: θα ήταν η ώρα του build
+  if (import.meta.env.SSR) return <span className="text-[15px]">&nbsp;</span>;
   return (
     <span className={`inline-flex items-center gap-2 text-[15px] ${dark ? "text-white/80" : "text-mute"}`}>
       <span className={`h-2 w-2 rounded-full ${s.open ? "bg-emerald-500" : "bg-amber-500"}`} />
@@ -332,7 +334,9 @@ export function Reviews() {
 
 /* ───────────── Ωράριο & χάρτης ───────────── */
 export function HoursTable() {
-  const { day: today, date } = athensNow();
+  const now = athensNow();
+  const date = now.date;
+  const today = import.meta.env.SSR ? -1 : now.day; // το «σήμερα» μπαίνει στον browser
   const order = [1, 2, 3, 4, 5, 6, 0];
   const special = upcomingSpecial();
   return (
