@@ -95,7 +95,7 @@ export function TodayPanel() {
                 <Hallmark value="£" tone="dark" size="sm" />
                 <span className="font-semibold">Λίρα Αγγλίας</span>
                 <span className="num ml-auto text-[18px] font-semibold text-brass">
-                  {fmtEur(payoutSovereign())}
+                  {gold ? fmtEur(payoutSovereign(gold)) : "…"}
                 </span>
               </li>
             </ul>
@@ -122,8 +122,8 @@ export function Calculator() {
       ? payoutGold(perGram.XAU, fineness, qty)
       : metal === "silver" && perGram.XAG
         ? payoutSilver(perGram.XAG, fineness, qty)
-        : metal === "sovereign"
-          ? payoutSovereign(qty)
+        : metal === "sovereign" && perGram.XAU
+          ? payoutSovereign(perGram.XAU, qty)
           : undefined;
 
   const grades = metal === "gold" ? GOLD_KARATS : SILVER_GRADES;

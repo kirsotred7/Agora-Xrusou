@@ -65,7 +65,7 @@ export default function PricesPage() {
                 <td className="num py-3 text-right">{perGram.XAU ? fmtEur(perGram.XAU * SOVEREIGN_FINE_G) : "…"}</td>
                 {show && (
                   <td className="num py-3 text-right font-semibold text-gold">
-                    {fmtEur(payoutSovereign())}
+                    {perGram.XAU ? fmtEur(payoutSovereign(perGram.XAU)) : "…"}
                   </td>
                 )}
               </tr>
