@@ -4,6 +4,12 @@
 // Αν κάτι δεν διαβάζεται σωστά σταματά με σφάλμα και μένει η προηγούμενη τιμή.
 import { readFileSync, writeFileSync } from "node:fs";
 
+// Στο GitHub η αιτία μιας αποτυχίας φαίνεται πάνω πάνω στη σελίδα της εκτέλεσης.
+process.on("uncaughtException", (e) => {
+  console.log(`::error::${e.message}`);
+  process.exit(1);
+});
+
 const SITE = "https://www.bankofgreece.gr";
 const BASE = "/kiries-leitourgies/agores/xrysos/deltia-timwn-xrysoy";
 const FILE = "src/data/lira.json";
@@ -15,7 +21,7 @@ async function get(path) {
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       return await r.text();
     } catch (e) {
-      if (attempt === 3) throw new Error(`Η σελίδα ${path} δεν άνοιξε: ${e.message}`);
+      if (attempt === 3) throw new Error(`Η σελίδα ${path} δεν άνοιξε: ${e.message} ${e.cause?.code ?? ""}`);
       await new Promise((ok) => setTimeout(ok, 3_000));
     }
   }
