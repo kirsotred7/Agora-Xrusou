@@ -66,6 +66,7 @@ export const GOLD_KARATS = [
 export const SILVER_GRADES = [
   { k: "999", fineness: 999, label: "Ράβδοι, νομίσματα" },
   { k: "925", fineness: 925, label: "Κοσμήματα, ασημικά" },
+  { k: "850", fineness: 850, label: "Ασημικά, σκεύη" },
   { k: "800", fineness: 800, label: "Παλιά ασημικά, δίσκοι" },
 ] as const;
 
